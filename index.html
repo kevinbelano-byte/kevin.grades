@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport">
+  <title>Script Grade Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <div class="container">
+    <h2>GRADES CALCULATOR</h2>
+    <p>(ATTENDANCE 20%)</p>
+    <input type="number" id="attendance" placeholder="Enter attendance" /><br><br>
+
+    <p>(QUIZ 30%)</p>
+    <input type="number" id="quiz" placeholder="Enter quiz" /><br><br>
+
+    <p>(EXAM 50%)</p>
+    <input type="number" id="exam" placeholder="Enter exam" /><br><br>
+
+    <button onclick="calculateGrade()">COMPUTE</BUtton>
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    function calculateGrade() {
+      let attendance = parseFloat(document.getElementById("attendance").value);
+      let quiz = parseFloat(document.getElementById("quiz").value);
+      let exam = parseFloat(document.getElementById("exam").value);
+
+      if (isNaN(attendance) || isNaN(quiz) || isNaN(exam)) {
+        document.getElementById("result").innerText = "Please enter all your grades!";
+        return;
+      }
+
+     
+      let finalGrade = (attendance * 0.25) + (quiz * 0.25) + (exam * 0.50);
+
+      
+      document.getElementById("result").innerText = "Your Final Grade is: " + finalGrade;
+    }
+  </script>
+</body>
+</html>
